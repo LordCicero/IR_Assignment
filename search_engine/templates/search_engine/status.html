@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Crawler/Index | CU Scholar Search{% endblock %}
+
+{% block content %}
+  <section class="container" style="padding-top: 18px;">
+    <div class="grid two">
+      <div class="card">
+        <h2>Crawl / Index Control</h2>
+        <div class="meta">Runs synchronous for coursework; for weekly runs use cron.</div>
+
+        <form method="post" style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          {% csrf_token %}
+          <button class="btn btn-primary" name="action" value="crawl_and_index" type="submit">Crawl + Index</button>
+          <button class="btn btn-secondary" name="action" value="crawl" type="submit">Crawl Only</button>
+          <button class="btn btn-secondary" name="action" value="build_index" type="submit">Build Index Only</button>
+        </form>
+
+        <div style="margin-top: 16px;" class="meta">
+          Start URL: <a href="{{ start_url }}" target="_blank" rel="noreferrer">{{ start_url }}</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Stats</h2>
+        <div class="kpis" style="margin-top: 12px;">
+          <div class="kpi">
+            <div class="label">Publications</div>
+            <div class="value">{{ pub_count }}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Pages Fetched</div>
+            <div class="value">{{ crawl.pages_fetched|default:0 }}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Errors</div>
+            <div class="value">{{ crawl.errors_count|default:0 }}</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;" class="meta">
+          Last run: <b>{{ crawl.last_run_at|default:"-" }}</b><br />
+          Last success: <b>{{ crawl.last_success_at|default:"-" }}</b><br />
+          Index built: <b>{{ index.last_built_at|default:"-" }}</b><br />
+          Corpus size: <b>{{ index.corpus_size|default:0 }}</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top: 18px;">
+    <div class="card">
+      <h2>Weekly scheduling</h2>
+      <div class="meta" style="margin-top: 10px;">
+        Use: <code>python manage.py crawl_and_index</code> weekly via cron/Task Scheduler.
+        See README for examples.
+      </div>
+    </div>
+  </section>
+{% endblock %}

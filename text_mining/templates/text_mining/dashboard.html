@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Text Mining | CU Vertical Search{% endblock %}
+
+{% block content %}
+  <section class="container" style="padding-top: 18px;">
+    <div class="grid two">
+      <div class="card">
+        <h2>Task 2: Train Models</h2>
+        <div class="meta">
+          Upload a CSV with columns <code>text</code>, <code>label</code> (Business/Entertainment/Health).
+          This trains:
+          <b>KMeans (k=3)</b> for clustering and <b>Multinomial Naive Bayes</b> for classification.
+        </div>
+
+        <form method="post" enctype="multipart/form-data" style="margin-top: 14px;">
+          {% csrf_token %}
+          <div class="form-row">
+            <div>
+              <label for="id_dataset">Dataset CSV</label>
+              <input id="id_dataset" type="file" name="dataset" accept=".csv" />
+              <div class="meta" style="margin-top: 8px;">Template created at: <code>{{ template_path }}</code></div>
+            </div>
+            <div style="display: flex; align-items: end;">
+              <button class="btn btn-primary" type="submit">Train / Re-train</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Training Status</h2>
+        <div class="meta" style="margin-top: 8px;">
+          Last trained: <b>{{ state.last_trained_at|default:'-' }}</b><br />
+          Dataset path: <b>{{ state.dataset_path|default:'-' }}</b><br />
+          Docs: <b>{{ state.num_docs|default:0 }}</b>
+        </div>
+
+        {% if metrics.nb_accuracy %}
+          <div style="margin-top: 14px;" class="badge badge-ok">NB accuracy: {{ metrics.nb_accuracy|floatformat:3 }}</div>
+        {% endif %}
+        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="btn btn-secondary" href="{% url 'text_mining:test_input' %}">Test Inputs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if metrics.nb_report %}
+    <section class="container" style="padding-top: 18px;">
+      <div class="card">
+        <h2>Naive Bayes Report (hold-out)</h2>
+        <pre style="white-space: pre-wrap; margin: 0;" class="meta">{{ metrics.nb_report }}</pre>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

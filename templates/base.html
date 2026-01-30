@@ -1,0 +1,40 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}CU Vertical Search{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'site.css' %}" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="brand">
+          <a class="brand-title" href="{% url 'search_engine:home' %}">CU Scholar Search</a>
+          <span class="brand-sub">IR + Text Mining</span>
+        </div>
+        <nav class="nav-links">
+          <a class="pill" href="{% url 'search_engine:home' %}">Search</a>
+          <a class="pill" href="{% url 'search_engine:status' %}">Crawler/Index</a>
+          <a class="pill" href="{% url 'search_engine:demo' %}">Viva Demo</a>
+          <a class="pill" href="{% url 'text_mining:dashboard' %}">Text Mining</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="card" style="margin-bottom: 14px;">
+              <div class="meta">{{ message }}</div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

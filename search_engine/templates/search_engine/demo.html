@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Viva Demo | CU Scholar Search{% endblock %}
+
+{% block content %}
+  <section class="container" style="padding-top: 18px;">
+    <div class="card">
+      <h2 style="margin: 0;">Viva Demo Checklist</h2>
+      <div class="meta" style="margin-top: 10px;">
+        Use this as your screen-recording script. Click through in order.
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top: 18px;">
+    <div class="grid two">
+      <div class="card">
+        <h2>Task 1: Vertical Search</h2>
+        <div class="meta" style="margin-top: 10px;">
+          1) Run pipeline: <code>python manage.py crawl_and_index</code><br />
+          2) Open search: <a href="{% url 'search_engine:home' %}">{% url 'search_engine:home' %}</a><br />
+          3) Try queries: surname, topic keywords (e.g., "simulation", "optimisation")<br />
+          4) Show crawler status/actions: <a href="{% url 'search_engine:status' %}">{% url 'search_engine:status' %}</a>
+        </div>
+        <div class="meta" style="margin-top: 14px;">
+          Explain briefly:
+          robots.txt + rate limiting, BFS frontier + visited set, inverted index (lexicon + postings),
+          TF-IDF cosine ranking.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Task 2: Text Mining</h2>
+        <div class="meta" style="margin-top: 10px;">
+          1) Train models (upload CSV): <a href="{% url 'text_mining:dashboard' %}">{% url 'text_mining:dashboard' %}</a><br />
+          2) Test multiple inputs: <a href="{% url 'text_mining:test_input' %}">{% url 'text_mining:test_input' %}</a><br />
+          3) Explain: TF-IDF vectorizer, KMeans clustering (k=3), Multinomial Naive Bayes classification,
+          saved artifacts under <code>data/models/</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top: 18px;">
+    <div class="card">
+      <h2>Quick Links</h2>
+      <div class="meta" style="margin-top: 10px;">
+        Search: <a href="{% url 'search_engine:home' %}">{% url 'search_engine:home' %}</a><br />
+        Results example: <a href="{% url 'search_engine:results' %}?q=simulation">/search/?q=simulation</a><br />
+        Crawler/Index: <a href="{% url 'search_engine:status' %}">{% url 'search_engine:status' %}</a><br />
+        Text Mining: <a href="{% url 'text_mining:dashboard' %}">{% url 'text_mining:dashboard' %}</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

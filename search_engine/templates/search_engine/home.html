@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Search | CU Scholar Search{% endblock %}
+
+{% block content %}
+  <section class="hero container">
+    <h1>Vertical Scholar Search</h1>
+    <p>
+      Crawls Coventry PurePortal (ICS Research Centre) and ranks publications using an
+      inverted index + TF-IDF cosine similarity.
+    </p>
+
+    <form class="searchbar" action="{% url 'search_engine:results' %}" method="get">
+      <input name="q" placeholder="Search title, author, keywords..." value="{{ q|default:'' }}" />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </section>
+
+  <section class="container">
+    <div class="grid two">
+      <div class="card">
+        <h2>How it works</h2>
+        <div class="meta">
+          Crawler (BFS + robots + rate-limit) -> Preprocess -> Inverted index (JSON)
+          -> Query TF-IDF -> Cosine ranking.
+        </div>
+      </div>
+      <div class="card">
+        <h2>Status</h2>
+        <div class="meta">
+          Publications in DB: <b>{{ pub_count }}</b><br />
+          Index built: <b>{{ index_built|yesno:'Yes,No' }}</b>
+        </div>
+        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="btn btn-secondary" href="{% url 'search_engine:status' %}">Open Crawler/Index</a>
+          <a class="btn btn-secondary" href="{% url 'text_mining:dashboard' %}">Text Mining</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

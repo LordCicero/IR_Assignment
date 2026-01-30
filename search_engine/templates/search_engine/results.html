@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Results | CU Scholar Search{% endblock %}
+
+{% block content %}
+  <section class="container" style="padding-top: 18px;">
+    <form class="searchbar" action="{% url 'search_engine:results' %}" method="get">
+      <input name="q" placeholder="Search title, author, keywords..." value="{{ q|default:'' }}" />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </section>
+
+  <section class="container" style="padding-top: 18px;">
+    <div class="card" style="margin-bottom: 14px;">
+      <div class="meta">
+        Showing <b>{{ results|length }}</b> results for <b>"{{ q }}"</b>
+        {% if index_missing %}
+          <span style="margin-left: 10px;" class="badge badge-warn">Index missing - run build_index</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="grid">
+      {% for r in results %}
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-size: 1.2rem;">
+              <a href="{{ r.publication.publication_url }}" target="_blank" rel="noreferrer">{{ r.publication.title }}</a>
+            </h2>
+            <span class="badge">Score: {{ r.score|floatformat:4 }}</span>
+          </div>
+          <div class="meta" style="margin-top: 8px;">
+            {% if r.publication.year %}<b>{{ r.publication.year }}</b> - {% endif %}
+            {{ r.publication.authors_text }}
+          </div>
+          {% if r.publication.author_profile_urls %}
+            <div class="meta" style="margin-top: 10px;">
+              Author Pure profiles:
+              {% for u in r.publication.author_profile_urls %}
+                <a href="{{ u }}" target="_blank" rel="noreferrer">{{ u }}</a>{% if not forloop.last %}<br />{% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
+      {% empty %}
+        <div class="card">
+          <div class="meta">No results. Try a different query (e.g., a surname or topic keyword).</div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

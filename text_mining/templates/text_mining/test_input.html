@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Test Inputs | Text Mining{% endblock %}
+
+{% block content %}
+  <section class="container" style="padding-top: 18px;">
+    <div class="grid two">
+      <div class="card">
+        <h2>Classify + Cluster New Text</h2>
+        <div class="meta">Enter a sentence/paragraph. Output: Naive Bayes label + KMeans cluster assignment.</div>
+
+        <form method="post" style="margin-top: 14px;">
+          {% csrf_token %}
+          <label for="id_text">Text</label>
+          <textarea id="id_text" name="text" placeholder="Paste a paragraph...">{{ text }}</textarea>
+          <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" type="submit">Predict</button>
+            <a class="btn btn-secondary" href="{% url 'text_mining:dashboard' %}">Back</a>
+          </div>
+        </form>
+
+        {% if error %}
+          <div style="margin-top: 14px;" class="badge badge-warn">{{ error }}</div>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Output</h2>
+        {% if result %}
+          <div class="meta" style="margin-top: 8px;">
+            Naive Bayes label: <b>{{ result.nb_label }}</b><br />
+            KMeans cluster: <b>{{ result.cluster }}</b> (mapped label: <b>{{ result.cluster_label }}</b>)
+          </div>
+          <div style="margin-top: 14px;" class="card">
+            <h2 style="font-size: 1rem; margin: 0 0 8px;">NB probabilities</h2>
+            <div class="meta">
+              {% for k,v in result.nb_probabilities.items %}
+                <div><b>{{ k }}</b>: {{ v|floatformat:4 }}</div>
+              {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          <div class="meta" style="margin-top: 8px;">Train a model and submit text to see predictions.</div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top: 18px;">
+    <div class="card">
+      <h2>Example inputs</h2>
+      <div class="meta" style="margin-top: 8px;">
+        Business: "Quarterly revenue grew 12% after the acquisition and cost-cutting measures."<br />
+        Entertainment: "The new sci-fi film broke box office records and won critical acclaim."<br />
+        Health: "A balanced diet and regular exercise reduce cardiovascular disease risk."<br />
+        Mixed: "A fitness app partnered with a streaming platform to launch a celebrity workout series."
+      </div>
+    </div>
+  </section>
+{% endblock %}

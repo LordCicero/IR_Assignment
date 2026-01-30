@@ -1,0 +1,10 @@
+Django==6.0.1
+python-dotenv==1.0.1
+requests==2.32.3
+beautifulsoup4==4.12.3
+
+# Task 2 (preferred): scikit-learn + numpy.
+# Markers keep install working on newer Python where wheels may not exist.
+numpy==2.1.3; python_version < "3.13"
+scikit-learn==1.5.2; python_version < "3.13"
+joblib==1.4.2; python_version < "3.13"
